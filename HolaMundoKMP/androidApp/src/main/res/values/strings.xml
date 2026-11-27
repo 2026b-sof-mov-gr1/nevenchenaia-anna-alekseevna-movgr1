@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_text">¡Hola desde Vertical (Español)!</string>
-    <color name="fondo_color">#FFFFFFFF</color>
-    <color name="texto_color">#FF000000</color>
+    <string name="app_name">Mi Asistente</string>
+    <string name="app_text">¡Hola desde Horizontal (Español)!</string>
+    <color name="fondo_color">#0F0E17</color>
+    <color name="texto_color">#EEEEEE</color>
 </resources>

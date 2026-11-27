@@ -1,47 +1,47 @@
 package com.example.holamundokmp
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
+import com.example.holamundokmp.components.BottomNavBar
+import com.example.holamundokmp.screens.*
+import com.example.holamundokmp.theme.*
 
-import holamundokmp.shared.generated.resources.Res
-import holamundokmp.shared.generated.resources.compose_multiplatform
+enum class Screen { HOME, MAP, HISTORY, SETTINGS, ADD_TASK }
 
 @Composable
-@Preview
 fun App() {
-    MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
+    MaterialTheme(
+        colorScheme = darkColorScheme(
+            background = DarkBackground,
+            surface = DarkSurface,
+            primary = PurpleAccent
+        )
+    ) {
+        var currentScreen by remember { mutableStateOf(Screen.HOME) }
+
+        Scaffold(
+            bottomBar = {
+                if (currentScreen != Screen.ADD_TASK) {
+                    BottomNavBar(currentScreen) { currentScreen = it }
+                }
+            },
+            containerColor = DarkBackground
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+            ) {
+                when (currentScreen) {
+                    Screen.HOME -> HomeScreen(onAddTask = { currentScreen = Screen.ADD_TASK })
+                    Screen.MAP -> MapScreen()
+                    Screen.HISTORY -> HistoryScreen()
+                    Screen.SETTINGS -> SettingsScreen()
+                    Screen.ADD_TASK -> AddTaskScreen(onBack = { currentScreen = Screen.HOME })
                 }
             }
         }
